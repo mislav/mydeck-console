@@ -14,7 +14,6 @@
   import { getIgnoredIds, ignoreBookmark } from '../lib/cache';
   import { handleCallback, revokeToken } from '../lib/api/oauth';
   import {
-    CACHE_STALE_MS,
     RECOVERY_LABEL_ARCHIVE,
     RECOVERY_LABEL_SEARCH,
     RECOVERY_LABEL_MANUAL,
@@ -829,11 +828,8 @@
       loadExtractionLogFor(selectedBookmark);
     }
 
-    const lastSync = await hydrateFromCache();
-    const stale = !lastSync || Date.now() - lastSync > CACHE_STALE_MS;
-    if (stale || bookmarks.length === 0) {
-      await refresh();
-    }
+    await hydrateFromCache();
+    await refresh();
     refreshLabelCounts();
   });
 
