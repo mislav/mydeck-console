@@ -10,7 +10,7 @@
  *   3. (user signs in / approves at Readeck)
  *   4. (browser returns to redirect_uri with ?code=...&state=...)
  *   5. exchangeCodeForToken() — POST /api/oauth/token, get access_token
- *   6. revokeToken()          — POST /api/profile/tokens/{id}/delete on sign-out
+ *   6. revokeToken()          — POST /api/oauth/revoke on sign-out
  *
  * Tokens have no expiry / refresh — same lifetime as personal access tokens.
  */
@@ -253,17 +253,18 @@ export async function handleCallback() {
  * Goes through the same-origin /api/ proxy.
  *
  * @param {string} accessToken
- * @param {string|null} tokenId  Token ID returned alongside access_token at exchange
  */
-export async function revokeToken(accessToken, tokenId) {
-  if (!tokenId) return;
+export async function revokeToken(accessToken) {
+  if (!accessToken) return;
   try {
-    await fetch(`/api/profile/tokens/${tokenId}/delete`, {
+    await fetch('/api/oauth/revoke', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
         Accept: 'application/json',
       },
+      body: JSON.stringify({ token: accessToken }),
     });
   } catch {
     // network failure on sign-out is non-fatal — local state still cleared

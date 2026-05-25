@@ -679,7 +679,7 @@
 
     // Best-effort revoke; doesn't block local sign-out.
     if (prevToken) {
-      revokeToken(prevToken, prevTokenId);
+      revokeToken(prevToken);
     }
   }
 
