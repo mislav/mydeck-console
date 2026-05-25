@@ -8,6 +8,7 @@ on:
       - 'enhancement/**'
       - 'fix/**'
       - 'chore/**'
+      - 'claude/**'
   pull_request:
     branches:
       - main

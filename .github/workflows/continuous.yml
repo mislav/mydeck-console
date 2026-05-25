@@ -67,7 +67,7 @@ jobs:
           gh release create latest-build \
             --prerelease \
             --title "Latest Build" \
-            --notes "Automated build from \`main\` — commit \`${{ github.sha }}\`.
+            --notes "Automated build from \`${{ github.ref_name }}\` — commit \`${{ github.sha }}\`.
 
           Not a stable release. Download a tagged release for tester builds." \
             build/*
