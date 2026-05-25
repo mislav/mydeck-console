@@ -11,6 +11,7 @@
   const dispatch = createEventDispatcher();
 
   let serverUrl = initialUrl;
+  $: if (initialUrl && !serverUrl) serverUrl = initialUrl;
   let busy = false;
   let error = initialError;
 

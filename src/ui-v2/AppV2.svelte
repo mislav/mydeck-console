@@ -813,9 +813,21 @@
     signInError = '';
   }
 
+  async function seedServerUrlFromMeta() {
+    if (serverUrl) return;
+    try {
+      const res = await fetch('/__mydeck/meta');
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.readeck_upstream) serverUrl = data.readeck_upstream;
+    } catch { /* ignore */ }
+  }
+
   onMount(async () => {
     window.addEventListener('resize', handleResize);
     ignoredIds = await getIgnoredIds();
+
+    await seedServerUrlFromMeta();
 
     // Consume any OAuth callback before deciding whether we're authenticated.
     await processOAuthCallback();

@@ -38,8 +38,9 @@ func routes(cfg config.Config, webFS fs.FS, appVersion string) (http.Handler, er
 		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		_ = json.NewEncoder(w).Encode(map[string]string{
-			"runtime": "go-binary",
-			"version": appVersion,
+			"runtime":          "go-binary",
+			"version":          appVersion,
+			"readeck_upstream": cfg.ReadeckUpstream,
 		})
 	})
 	mux.Handle("/", newStaticHandler(webFS))
